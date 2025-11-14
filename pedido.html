@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Hacer un Pedido</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    form, .resultado {
+      width: 45%;
+      display: inline-block;
+      vertical-align: top;
+      padding: 20px;
+    }
+
+    .resultado {
+      background-color: #fff3e6; /* Fondo suave naranja */
+      border-left: 2px solid #ff6d00; /* Naranja */
+      color: #333; /* Texto negro */
+    }
+
+    .factura, .pago {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: #fff;
+      color: #333;
+    }
+
+    button {
+      background-color: #ff6d00; /* Naranja */
+      color: #333; /* Texto negro */
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    button:disabled {
+      background-color: #ccc;
+      color: #666;
+      cursor: not-allowed;
+    }
+
+    button:hover:enabled {
+      background-color: #ff8126; /* Naranja más claro */
+      transform: scale(1.05);
+    }
+
+    .seccion-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background-color: #ff6d00; /* Naranja */
+      color: #333; /* Texto negro */
+      padding: 20px;
+    }
+
+    .logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      max-width: 400px;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-family: Arial, sans-serif;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <header class="seccion-header">
+    <img src="img/logo.png" alt="Logo" class="logo">
+    <h1 class="titulo-principal">Haz tu Pedido</h1>
+  </header>
+
+  <form id="formulario">
+    <label for="nombre">Nombre:</label><br>
+    <input type="text" id="nombre" required><br><br>
+
+    <label for="telefono">Teléfono:</label><br>
+    <input type="tel" id="telefono" required><br><br>
+
+    <label for="producto">Producto:</label><br>
+    <select id="producto" required>
+      <option value="">Seleccione un producto</option>
+      <option value="Hamburguesa Clásica">Hamburguesa Clásica - $5</option>
+      <option value="Perro Caliente">Perro Caliente - $4</option>
+      <option value="Papas Fritas">Papas Fritas - $3</option>
+      <option value="Refresco">Refresco - $2</option>
+      <option value="Nuggets de Pollo">Nuggets de Pollo - $4.5</option>
+    </select><br><br>
+
+    <label for="cantidad">Cantidad:</label><br>
+    <input type="number" id="cantidad" min="1" required><br><br>
+
+    <label for="comentarios">Comentarios (opcional):</label><br>
+    <textarea id="comentarios" rows="4" cols="40"></textarea><br><br>
+
+    <button type="button" id="btnEnviar" onclick="generarFactura()" disabled>Enviar Pedido</button>
+  </form>
+
+  <div class="resultado" id="resultado"></div>
+
+  <footer><a href="index.html">← Volver al inicio</a></footer>
+
+  <script>
+    // Validación para habilitar el botón solo si los campos obligatorios están llenos
+    const formulario = document.getElementById("formulario");
+    const btnEnviar = document.getElementById("btnEnviar");
+
+    formulario.addEventListener("input", () => {
+      const nombre = document.getElementById("nombre").value.trim();
+      const telefono = document.getElementById("telefono").value.trim();
+      const producto = document.getElementById("producto").value.trim();
+      const cantidad = document.getElementById("cantidad").value.trim();
+
+      if (nombre && telefono && producto && cantidad) {
+        btnEnviar.disabled = false;
+      } else {
+        btnEnviar.disabled = true;
+      }
+    });
+
+    function generarFactura() {
+      const nombre = document.getElementById("nombre").value;
+      const telefono = document.getElementById("telefono").value;
+      const producto = document.getElementById("producto").value;
+      const cantidad = parseInt(document.getElementById("cantidad").value);
+      const comentarios = document.getElementById("comentarios").value;
+
+      const precios = {
+        "Hamburguesa Clásica": 5,
+        "Perro Caliente": 4,
+        "Papas Fritas": 3,
+        "Refresco": 2,
+        "Nuggets de Pollo": 4.5
+      };
+
+      const total = precios[producto] * cantidad;
+
+      const pagoMovil = {
+        banco: "Banco de Venezuela",
+        telefono: "+58 412-" + Math.floor(1000000 + Math.random() * 8999999),
+        cedula: "V-" + Math.floor(10000000 + Math.random() * 8999999)
+      };
+
+      document.getElementById("resultado").innerHTML = `
+        <div class="factura">
+          <h3>Factura</h3>
+          <p><strong>Cliente:</strong> ${nombre}</p>
+          <p><strong>Teléfono:</strong> ${telefono}</p>
+          <p><strong>Producto:</strong> ${producto}</p>
+          <p><strong>Cantidad:</strong> ${cantidad}</p>
+          <p><strong>Total:</strong> $${total.toFixed(2)}</p>
+          <p><strong>Comentarios:</strong> ${comentarios || "Ninguno"}</p>
+        </div>
+        <div class="pago">
+          <h3>Pago Móvil</h3>
+          <p><strong>Banco:</strong> ${pagoMovil.banco}</p>
+          <p><strong>Teléfono:</strong> ${pagoMovil.telefono}</p>
+          <p><strong>Cédula:</strong> ${pagoMovil.cedula}</p>
+          <label for="referencia">Referencia de Pago:</label><br>
+          <input type="text" id="referencia" oninput="validarReferencia()"><br><br>
+          <button id="btnConfirmar" onclick="confirmarPago()" disabled>Confirmar Pago</button>
+        </div>
+      `;
+    }
+
+    function validarReferencia() {
+      const ref = document.getElementById("referencia").value.trim();
+      document.getElementById("btnConfirmar").disabled = ref === "";
+    }
+
+    function confirmarPago() {
+      const ref = document.getElementById("referencia").value.trim();
+      if (ref !== "") {
+        alert("✅ Pago confirmado con referencia: " + ref);
+      }
+    }
+  </script>
+</body>
+</html>

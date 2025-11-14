@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Menú</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .producto {
+      cursor: pointer;
+      margin: 10px 0;
+      color: #333; /* Texto negro */
+      font-weight: bold;
+    }
+
+    .detalle {
+      display: none;
+      margin-top: 15px;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background-color: #fff3e6; /* Fondo suave naranja */
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .detalle img {
+      width: 150px;
+      border-radius: 10px;
+    }
+
+    .detalle ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="seccion-header">
+    <img src="img/logo.png" alt="Logo" class="logo">
+    <h1 class="titulo-principal">Menú</h1>
+  </header>
+
+  <section>
+    <ul>
+      <li class="producto" onclick="mostrarDetalle('hamburguesa')">🍔 Hamburguesa Clásica - $5</li>
+      <div id="hamburguesa" class="detalle">
+        <img src="img/hamburguesa.jpg" alt="Hamburguesa">
+        <ul>
+          <li>Pan de sésamo</li>
+          <li>Carne de res</li>
+          <li>Lechuga y tomate</li>
+          <li>Queso cheddar</li>
+          <li>Salsa especial</li>
+        </ul>
+      </div>
+
+      <li class="producto" onclick="mostrarDetalle('perro')">🌭 Perro Caliente - $4</li>
+      <div id="perro" class="detalle">
+        <img src="img/perro.jpg" alt="Perro Caliente">
+        <ul>
+          <li>Pan suave</li>
+          <li>Salchicha de carne</li>
+          <li>Repollo rallado</li>
+          <li>Salsas (ketchup, mostaza, mayo)</li>
+          <li>Papas fritas trituradas</li>
+        </ul>
+      </div>
+
+      <li class="producto" onclick="mostrarDetalle('papas')">🍟 Papas Fritas - $3</li>
+      <div id="papas" class="detalle">
+        <img src="img/papas.jpg" alt="Papas Fritas">
+        <ul>
+          <li>Papas naturales</li>
+          <li>Sal al gusto</li>
+          <li>Salsa de ajo opcional</li>
+        </ul>
+      </div>
+
+      <li class="producto" onclick="mostrarDetalle('refresco')">🥤 Refresco - $2</li>
+      <div id="refresco" class="detalle">
+        <img src="img/refresco.jpg" alt="Refresco">
+        <ul>
+          <li>Bebida gaseosa</li>
+          <li>Varios sabores disponibles</li>
+          <li>Servido frío</li>
+        </ul>
+      </div>
+
+      <li class="producto" onclick="mostrarDetalle('nuggets')">🍗 Nuggets de Pollo - $4.50</li>
+      <div id="nuggets" class="detalle">
+        <img src="img/nuggets.jpg" alt="Nuggets">
+        <ul>
+          <li>Pollo empanizado</li>
+          <li>Frito al momento</li>
+          <li>Acompañado de salsa BBQ o miel mostaza</li>
+        </ul>
+      </div>
+    </ul>
+  </section>
+
+  <footer><a href="index.html">← Volver al inicio</a></footer>
+
+  <script>
+    function mostrarDetalle(id) {
+      document.querySelectorAll('.detalle').forEach(div => div.style.display = 'none');
+      document.getElementById(id).style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
